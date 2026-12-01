@@ -72,7 +72,7 @@ jobs:
           terraform_version: "~1.16"
 
       # Une session OIDC dure au plus une heure : nouvelle session avant chaque environnement
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v5
         if: steps.mode.outputs.mode != 'attente'
         with:
           role-to-assume: ${{ vars.AWS_ROLE_DEPLOY }}
@@ -81,7 +81,7 @@ jobs:
         if: steps.mode.outputs.mode != 'attente'
         working-directory: infra/envs/prod
         run: ../../../scripts/destroy-env.sh "${{ steps.mode.outputs.mode }}"
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v5
         if: steps.mode.outputs.mode != 'attente'
         with:
           role-to-assume: ${{ vars.AWS_ROLE_DEPLOY }}
@@ -91,7 +91,7 @@ jobs:
         working-directory: infra/envs/dev
         run: ../../../scripts/destroy-env.sh "${{ steps.mode.outputs.mode }}"
 
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v5
         if: steps.mode.outputs.mode != 'attente'
         with:
           role-to-assume: ${{ vars.AWS_ROLE_DEPLOY }}
